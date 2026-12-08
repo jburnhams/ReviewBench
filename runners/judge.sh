@@ -19,4 +19,4 @@ cat > "$agent_dir/models.json" <<J
 J
 cd "$here"
 PI_CODING_AGENT_DIR="$agent_dir" npm run judge -- --candidate "$run/findings" --provider strata --model "$model" \
-  --repo-dir "${RB_REPOS:-$run/.work/repos}" --output "$run/scoring/results.json" "$@"
+  --repo-dir "${RB_REPOS:-$run/.judge-repos}" --output "$run/scoring/results.json" "$@"
