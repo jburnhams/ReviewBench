@@ -10,3 +10,13 @@ runs/
 build/
 *.egg-info/
 __pycache__/
+
+# Public fork: nothing a run produces is ever committed here. Results go to the private
+# jburnhams/reviewbench-results repository (see runners/README.md).
+runs/
+findings/
+scoring/
+classifier-output/
+.try-agent/
+.judge/
+.reviewbench-repos/
