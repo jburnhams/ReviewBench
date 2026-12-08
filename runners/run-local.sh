@@ -42,12 +42,12 @@ for i in $indices; do
   git -C "$repo" remote add origin "https://github.com/$mirror_org/${nwo/\//_}.git"
   git -C "$repo" remote add upstream "https://github.com/$nwo.git"
   if ! has_commits "$repo" "$base" "$head"; then
-    GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" fetch -q --filter=blob:none origin "$base" "$head" 2>/dev/null || true
+    GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" fetch -q origin "$base" "$head" 2>/dev/null || true
   fi
   if ! has_commits "$repo" "$base" "$head"; then
     echo "   mirror lacks $base or $head; trying upstream" >&2
-    GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" fetch -q --filter=blob:none upstream "$base" "pull/$pr/head" 2>/dev/null \
-      || GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" fetch -q --filter=blob:none upstream "$base" "$head" 2>/dev/null || true
+    GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" fetch -q upstream "$base" "pull/$pr/head" 2>/dev/null \
+      || GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" fetch -q upstream "$base" "$head" 2>/dev/null || true
   fi
   has_commits "$repo" "$base" "$head" || { echo "   FAIL: could not fetch base and head" >&2; failed=$((failed+1)); continue; }
   GIT_LFS_SKIP_SMUDGE=1 git -C "$repo" checkout -q --force --detach "$head"; git -C "$repo" clean -qfdx
